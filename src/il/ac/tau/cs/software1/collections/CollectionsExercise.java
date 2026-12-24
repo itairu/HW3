@@ -25,25 +25,23 @@ public class CollectionsExercise {
 			}
 		}
 		for (Character key : keys) {
-			Map<Set<String>, Integer> countMap = new HashMap<>();
+			Map<String, Integer> countMap = new HashMap<>();
 			for (Map<Character, Set<String>> map : mapsList) {
 				if (map.containsKey(key)) {
 					Set<String> valueSet = map.get(key);
 					if(!valueSet.isEmpty()) {
-						if (countMap.containsKey(valueSet)) {
-							countMap.put(valueSet, countMap.get(valueSet) + 1);
-						} else {
-							countMap.put(valueSet, 1);
+						for (String value : valueSet) {
+							if (countMap.containsKey(value)) {
+								countMap.put(value, countMap.get(value) + 1);
+							} else {
+								countMap.put(value, 1);
+							}
 						}
-					} else {
-						countMap.put(valueSet, 0);
 					}
-					
 				}
 			}
 			int maxCount = 0;
-			for (Set<String> valueSet : countMap.keySet()) {
-				int count = countMap.get(valueSet);
+			for (Integer count : countMap.values()) {
 				if (count > maxCount) {
 					maxCount = count;
 				}
